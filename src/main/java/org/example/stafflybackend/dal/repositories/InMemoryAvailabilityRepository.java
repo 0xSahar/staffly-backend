@@ -5,7 +5,10 @@ import org.example.stafflybackend.bll.interfaces.IAvailabilityRepository;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.springframework.stereotype.Repository;
 
+
+@Repository
 public class InMemoryAvailabilityRepository implements IAvailabilityRepository {
 
     private final List<Availability> availabilities = new ArrayList<>();

@@ -5,7 +5,10 @@ import org.example.stafflybackend.bll.interfaces.IAvailabilityRepository;
 import org.example.stafflybackend.bll.interfaces.IAvailabilityService;
 
 import java.util.List;
+import org.springframework.stereotype.Service;
 
+
+@Service
 public class AvailabilityService implements IAvailabilityService {
     private final IAvailabilityRepository availabilityRepository;
 
