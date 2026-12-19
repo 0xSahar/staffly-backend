@@ -10,7 +10,6 @@ public class AvailabilityMapper {
 
     public Availability toDomain(AvailabilityRequest request) {
         return new Availability(
-                null,
                 request.getWorkerName(),
                 request.getDay(),
                 request.getStartTime(),

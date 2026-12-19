@@ -13,6 +13,11 @@ public class Availability {
     private LocalTime endTime;
 
 
+    public Availability(String workerName, DayOfWeek day, LocalTime startTime, LocalTime endTime)
+    {
+        this(null, workerName,day,startTime,endTime);
+    }
+
 // Constructor
     public Availability(Long id, String workerName, DayOfWeek day, LocalTime startTime, LocalTime endTime) {
         if (workerName == null || workerName.isBlank()) {
