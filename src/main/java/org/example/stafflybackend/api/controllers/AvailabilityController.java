@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.GetMapping;
+import jakarta.validation.Valid;
 
 import org.example.stafflybackend.api.dto.AvailabilityRequest;
 import org.example.stafflybackend.api.dto.AvailabilityResponse;
@@ -40,7 +41,7 @@ public class AvailabilityController {
         return responses;
     }
      @PostMapping
-     public AvailabilityResponse submit(@RequestBody AvailabilityRequest request) {
+     public AvailabilityResponse submit(@Valid @RequestBody AvailabilityRequest request) {
          Availability availability = mapper.toDomain(request);
          Availability saved = availabilityService.submitAvailability(availability);
          return mapper.toResponse(saved);
