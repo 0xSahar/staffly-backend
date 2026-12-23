@@ -2,11 +2,17 @@ package org.example.stafflybackend.api.controllers;
 
 import org.example.stafflybackend.api.mappers.AvailabilityMapper;
 import org.example.stafflybackend.bll.interfaces.IAvailabilityService;
+
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.GetMapping;
+
+import org.example.stafflybackend.api.dto.AvailabilityRequest;
 import org.example.stafflybackend.api.dto.AvailabilityResponse;
 import org.example.stafflybackend.bll.domain.Availability;
-import org.springframework.web.bind.annotation.GetMapping;
+
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,4 +39,10 @@ public class AvailabilityController {
         }
         return responses;
     }
+     @PostMapping
+     public AvailabilityResponse submit(@RequestBody AvailabilityRequest request) {
+         Availability availability = mapper.toDomain(request);
+         Availability saved = availabilityService.submitAvailability(availability);
+         return mapper.toResponse(saved);
+     }
 }
