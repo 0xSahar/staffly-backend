@@ -3,11 +3,21 @@ package org.example.stafflybackend.api.dto;
 import java.time.DayOfWeek;
 import java.time.LocalTime;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 public class AvailabilityRequest {
 
+    @NotBlank(message = "Worker name is required")
     private String workerName;
+
+    @NotNull(message = "Day is required")
     private DayOfWeek day;
+
+    @NotNull(message = "Start time is required")
     private LocalTime startTime;
+
+    @NotNull(message = "End time is required")
     private LocalTime endTime;
 
     public AvailabilityRequest() {
