@@ -12,10 +12,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-//It tells Spring 2 things:
-//
-//Create one AvailabilityController when the app starts. That's the same as @Service / @Component.
-//The methods in this class answer HTTP requests. Whatever a method returns is turned into JSON and sent back to the client.
+ // Spring creates one controller at startup.
+ // Its methods answer HTTP requests, and what they return becomes JSON.
 @RestController
 @RequestMapping("/api/availability")
 public class AvailabilityController {
