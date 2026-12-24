@@ -9,6 +9,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.GetMapping;
 import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.http.HttpStatus;
 
 import org.example.stafflybackend.api.dto.AvailabilityRequest;
 import org.example.stafflybackend.api.dto.AvailabilityResponse;
@@ -17,6 +20,7 @@ import org.example.stafflybackend.bll.domain.Availability;
 
 import java.util.ArrayList;
 import java.util.List;
+
 
 
  // Spring creates one controller at startup.
@@ -41,6 +45,7 @@ public class AvailabilityController {
         return responses;
     }
      @PostMapping
+     @ResponseStatus(HttpStatus.CREATED)
      public AvailabilityResponse submit(@Valid @RequestBody AvailabilityRequest request) {
          Availability availability = mapper.toDomain(request);
          Availability saved = availabilityService.submitAvailability(availability);
