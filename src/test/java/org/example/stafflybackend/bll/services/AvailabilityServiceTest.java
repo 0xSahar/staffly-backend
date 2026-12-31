@@ -41,9 +41,17 @@ class AvailabilityServiceTest {
         List<Availability> all = service.getAllAvailability();
 
         assertEquals(2, all.size());
+
         assertEquals(1L, all.get(0).getId());
+        assertEquals("Sara", all.get(0).getWorkerName());
         assertEquals(DayOfWeek.MONDAY, all.get(0).getDay());
+        assertEquals(LocalTime.of(9, 0), all.get(0).getStartTime());
+        assertEquals(LocalTime.of(17, 0), all.get(0).getEndTime());
+
         assertEquals(2L, all.get(1).getId());
+        assertEquals("Sara", all.get(1).getWorkerName());
         assertEquals(DayOfWeek.WEDNESDAY, all.get(1).getDay());
+        assertEquals(LocalTime.of(12, 0), all.get(1).getStartTime());
+        assertEquals(LocalTime.of(18, 0), all.get(1).getEndTime());
     }
 }
