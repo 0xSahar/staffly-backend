@@ -31,4 +31,14 @@ class AvailabilityTest {
 
         assertEquals("Worker name is required", exception.getMessage());
     }
+
+    @Test
+    void rejectsMissingWorkerName() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new Availability(null, DayOfWeek.MONDAY, LocalTime.of(9, 0), LocalTime.of(17, 0))
+        );
+
+        assertEquals("Worker name is required", exception.getMessage());
+    }
 }
