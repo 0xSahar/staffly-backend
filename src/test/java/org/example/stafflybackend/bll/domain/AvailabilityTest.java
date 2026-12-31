@@ -7,6 +7,7 @@ import java.time.LocalTime;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class AvailabilityTest {
 
@@ -19,5 +20,15 @@ class AvailabilityTest {
         assertEquals(DayOfWeek.MONDAY, availability.getDay());
         assertEquals(LocalTime.of(9, 0), availability.getStartTime());
         assertEquals(LocalTime.of(17, 0), availability.getEndTime());
+    }
+
+    @Test
+    void rejectsBlankWorkerName() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new Availability("   ", DayOfWeek.MONDAY, LocalTime.of(9, 0), LocalTime.of(17, 0))
+        );
+
+        assertEquals("Worker name is required", exception.getMessage());
     }
 }
