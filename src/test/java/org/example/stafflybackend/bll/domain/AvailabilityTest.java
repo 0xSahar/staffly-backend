@@ -41,4 +41,34 @@ class AvailabilityTest {
 
         assertEquals("Worker name is required", exception.getMessage());
     }
+
+    @Test
+    void rejectsMissingDay() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new Availability("Sara", null, LocalTime.of(9, 0), LocalTime.of(17, 0))
+        );
+
+        assertEquals("Day, start time and end time are required", exception.getMessage());
+    }
+
+    @Test
+    void rejectsMissingStartTime() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new Availability("Sara", DayOfWeek.MONDAY, null, LocalTime.of(17, 0))
+        );
+
+        assertEquals("Day, start time and end time are required", exception.getMessage());
+    }
+
+    @Test
+    void rejectsMissingEndTime() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new Availability("Sara", DayOfWeek.MONDAY, LocalTime.of(9, 0), null)
+        );
+
+        assertEquals("Day, start time and end time are required", exception.getMessage());
+    }
 }
