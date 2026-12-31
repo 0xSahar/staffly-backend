@@ -71,4 +71,24 @@ class AvailabilityTest {
 
         assertEquals("Day, start time and end time are required", exception.getMessage());
     }
+
+    @Test
+    void rejectsEndTimeBeforeStartTime() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new Availability("Sara", DayOfWeek.MONDAY, LocalTime.of(17, 0), LocalTime.of(9, 0))
+        );
+
+        assertEquals("End time must be after start time", exception.getMessage());
+    }
+
+    @Test
+    void rejectsEndTimeEqualToStartTime() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new Availability("Sara", DayOfWeek.MONDAY, LocalTime.of(9, 0), LocalTime.of(9, 0))
+        );
+
+        assertEquals("End time must be after start time", exception.getMessage());
+    }
 }
