@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import java.time.DayOfWeek;
 import java.time.LocalTime;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -24,5 +25,25 @@ class AvailabilityServiceTest {
         assertEquals(DayOfWeek.MONDAY, saved.getDay());
         assertEquals(LocalTime.of(9, 0), saved.getStartTime());
         assertEquals(LocalTime.of(17, 0), saved.getEndTime());
+    }
+
+    @Test
+    void getAllAvailabilityReturnsEverySubmittedAvailability() {
+        AvailabilityService service = new AvailabilityService(new InMemoryAvailabilityRepository());
+
+        service.submitAvailability(
+                new Availability("Sara", DayOfWeek.MONDAY, LocalTime.of(9, 0), LocalTime.of(17, 0))
+        );
+        service.submitAvailability(
+                new Availability("Sara", DayOfWeek.WEDNESDAY, LocalTime.of(12, 0), LocalTime.of(18, 0))
+        );
+
+        List<Availability> all = service.getAllAvailability();
+
+        assertEquals(2, all.size());
+        assertEquals(1L, all.get(0).getId());
+        assertEquals(DayOfWeek.MONDAY, all.get(0).getDay());
+        assertEquals(2L, all.get(1).getId());
+        assertEquals(DayOfWeek.WEDNESDAY, all.get(1).getDay());
     }
 }
